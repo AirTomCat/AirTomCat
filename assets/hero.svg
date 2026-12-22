@@ -26,14 +26,8 @@
         animation: eqWave 1.4s ease-in-out infinite alternate;
       }
       .sweep { animation: sweep 6s linear infinite; }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.28; }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes eqWave {
         0% { transform: scaleY(0.32); opacity: 0.45; }
         100% { transform: scaleY(1); opacity: 0.95; }
@@ -45,7 +39,6 @@
     </style>
     
 
-  <!-- Outer Obsidian Chassis -->
   <g clip-path="url(#frameClip)">
     <rect width="900" height="300" rx="16" fill="#0B0D12"/>
     <rect width="900" height="300" fill="url(#dotGrid)"/>
@@ -58,7 +51,7 @@
   <circle cx="28" cy="28" r="4" fill="#334155"/>
   <circle cx="44" cy="28" r="4" fill="#334155"/>
   <circle cx="60" cy="28" r="4" fill="#334155"/>
-  <text x="80" y="32" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="11" fill="#64748B" letter-spacing="1.2">AIRTOMCAT // BUILD.26</text>
+  <text x="80" y="32" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="11" fill="#64748B" letter-spacing="1.2">AIRTOMCAT // AUTO-SYNC</text>
 
   <text x="782" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="11" fill="#64748B" letter-spacing="0.8">PUNE, IN</text>
   <circle cx="802" cy="28" r="4" fill="#10B981" class="pulse"/>
@@ -70,68 +63,34 @@
   <text x="30" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" fill="#F8FAFC" letter-spacing="-1.2">Kevin Davy</text>
   <text x="32" y="168" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="14" fill="#64748B">@AirTomCat  ·  kevinjeromedavy.dev</text>
 
-  <text x="32" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#94A3B8">Building full-stack web apps, installable PWAs, and</text>
-  <text x="32" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#94A3B8">local-first GenAI workflows engineered for tight hardware.</text>
+  <text x="32" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#94A3B8">Building full-stack web apps, Python automation, and</text>
+  <text x="32" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#94A3B8">local-first AI workflows engineered for tight hardware.</text>
 
   <rect x="32" y="242" width="96" height="24" rx="6" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="80.0" y="258" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">LINUX MINT</text>
   <rect x="136" y="242" width="76" height="24" rx="6" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="174.0" y="258" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">PYTHON</text>
   <rect x="220" y="242" width="96" height="24" rx="6" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="268.0" y="258" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">FULL-STACK</text>
   <rect x="324" y="242" width="84" height="24" rx="6" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="366.0" y="258" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#CBD5E1">LOCAL AI</text>
 
-  <!-- Right Hardware Telemetry Deck -->
+  <!-- Right Live GitHub Telemetry Deck -->
   <rect x="544" y="74" width="324" height="200" rx="12" fill="#06080C" stroke="#1E2636" stroke-width="1.2"/>
-  <text x="564" y="98" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1.2">NODE // RTX 3050 LAPTOP</text>
-  <rect x="784" y="85" width="64" height="18" rx="4" fill="#1C1917" stroke="#F59E0B" stroke-opacity="0.45"/>
-  <text x="816" y="97" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#F59E0B">6GB VRAM</text>
+  <text x="564" y="98" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1.2">TELEMETRY // LIVE REPOS</text>
+  <rect x="782" y="85" width="66" height="18" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="815" y="97" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#38BDF8">11 REPOS</text>
 
-  <!-- VRAM Allocation Bar -->
-  <text x="564" y="124" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">VRAM ALLOCATION</text>
-  <text x="847" y="124" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#38BDF8">5.8 / 6.0 GB</text>
+  <text x="564" y="124" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">LANGUAGE DISTRIBUTION</text>
+  <text x="847" y="124" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#F59E0B">★ 1 STARS</text>
 
   <rect x="564" y="133" width="283" height="8" rx="4" fill="#131926"/>
-  <rect x="564" y="133" width="136" height="8" rx="4" fill="#38BDF8"/>
-  <rect x="703" y="133" width="84" height="8" rx="4" fill="#10B981"/>
-  <rect x="790" y="133" width="48" height="8" rx="4" fill="#F59E0B"/>
+  <rect x="564" y="133" width="138" height="8" rx="3" fill="#38BDF8"/><rect x="705" y="133" width="91" height="8" rx="3" fill="#10B981"/><rect x="799" y="133" width="48" height="8" rx="3" fill="#F59E0B"/>
 
-  <!-- Mini Legend -->
-  <circle cx="568" cy="154" r="3" fill="#38BDF8"/>
-  <text x="576" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">GGUF / LLM</text>
-  <circle cx="656" cy="154" r="3" fill="#10B981"/>
-  <text x="664" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">ComfyUI</text>
-  <circle cx="732" cy="154" r="3" fill="#F59E0B"/>
-  <text x="740" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">LoRA</text>
+  <circle cx="568" cy="154" r="3" fill="#38BDF8"/><text x="576" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">Python 50%</text><circle cx="662" cy="154" r="3" fill="#10B981"/><text x="670" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">HTML 33%</text><circle cx="756" cy="154" r="3" fill="#F59E0B"/><text x="764" y="157" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" fill="#94A3B8">JavaScript 17%</text>
 
-  <!-- Live Equalizer Bars -->
   <g>
-    <rect x="564" y="198" width="7" height="14" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.1s" />
-    <rect x="576" y="188" width="7" height="24" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.32s" />
-    <rect x="588" y="194" width="7" height="18" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.54s" />
-    <rect x="600" y="180" width="7" height="32" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.76s" />
-    <rect x="612" y="186" width="7" height="26" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.98s" />
-    <rect x="624" y="176" width="7" height="36" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.1s" />
-    <rect x="636" y="192" width="7" height="20" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.32s" />
-    <rect x="648" y="184" width="7" height="28" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.54s" />
-    <rect x="660" y="174" width="7" height="38" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.76s" />
-    <rect x="672" y="190" width="7" height="22" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.98s" />
-    <rect x="684" y="182" width="7" height="30" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.1s" />
-    <rect x="696" y="177" width="7" height="35" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.32s" />
-    <rect x="708" y="193" width="7" height="19" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.54s" />
-    <rect x="720" y="185" width="7" height="27" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.76s" />
-    <rect x="732" y="178" width="7" height="34" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.98s" />
-    <rect x="744" y="187" width="7" height="25" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.1s" />
-    <rect x="756" y="175" width="7" height="37" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.32s" />
-    <rect x="768" y="183" width="7" height="29" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.54s" />
-    <rect x="780" y="191" width="7" height="21" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.76s" />
-    <rect x="792" y="179" width="7" height="33" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.98s" />
-    <rect x="804" y="188" width="7" height="24" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.1s" />
-    <rect x="816" y="181" width="7" height="31" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.32s" />
-    <rect x="828" y="194" width="7" height="18" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.54s" />
-    <rect x="840" y="186" width="7" height="26" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.76s" />
+    <rect x="564" y="198" width="7" height="14" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.1s" /><rect x="576" y="188" width="7" height="24" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.32s" /><rect x="588" y="194" width="7" height="18" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.54s" /><rect x="600" y="180" width="7" height="32" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.76s" /><rect x="612" y="186" width="7" height="26" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.98s" /><rect x="624" y="176" width="7" height="36" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.1s" /><rect x="636" y="192" width="7" height="20" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.32s" /><rect x="648" y="184" width="7" height="28" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.54s" /><rect x="660" y="174" width="7" height="38" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.76s" /><rect x="672" y="190" width="7" height="22" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.98s" /><rect x="684" y="182" width="7" height="30" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.1s" /><rect x="696" y="177" width="7" height="35" rx="2" fill="#38BDF8" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.32s" /><rect x="708" y="193" width="7" height="19" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.54s" /><rect x="720" y="185" width="7" height="27" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.76s" /><rect x="732" y="178" width="7" height="34" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.98s" /><rect x="744" y="187" width="7" height="25" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.1s" /><rect x="756" y="175" width="7" height="37" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.0s;animation-duration:1.32s" /><rect x="768" y="183" width="7" height="29" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.14s;animation-duration:1.54s" /><rect x="780" y="191" width="7" height="21" rx="2" fill="#10B981" opacity="0.85" class="eq" style="animation-delay:0.28s;animation-duration:1.76s" /><rect x="792" y="179" width="7" height="33" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.42s;animation-duration:1.98s" /><rect x="804" y="188" width="7" height="24" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.56s;animation-duration:1.1s" /><rect x="816" y="181" width="7" height="31" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.7s;animation-duration:1.32s" /><rect x="828" y="194" width="7" height="18" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.84s;animation-duration:1.54s" /><rect x="840" y="186" width="7" height="26" rx="2" fill="#F59E0B" opacity="0.85" class="eq" style="animation-delay:0.98s;animation-duration:1.76s" />
   </g>
   <line x1="564" y1="216" x2="847" y2="216" stroke="#182030" stroke-width="1"/>
 
-  <!-- Embedded Mini Terminal -->
-  <text x="564" y="236" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">$ run --model=flux-q4 --offload=ram</text>
-  <text x="564" y="254" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#10B981">&gt; local-first. zero-cloud. ready</text>
-  <rect x="772" y="244" width="7" height="12" fill="#38BDF8" class="blink"/>
+  <text x="564" y="236" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">$ gh sync --owner=AirTomCat</text>
+  <text x="564" y="254" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#10B981">&gt; synced 22 Dec 2026 · live</text>
+  <rect x="752" y="244" width="7" height="12" fill="#38BDF8" class="blink"/>
 </svg>
