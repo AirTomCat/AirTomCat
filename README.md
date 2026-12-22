@@ -12,16 +12,16 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-01.svg" width="49%" alt="Website--Port" /></a>
-  <a href="https://github.com/AirTomCat/certifications"><img src="assets/repo-02.svg" width="49%" alt="certifications" /></a>
+  <a href="https://github.com/AirTomCat/neon-pong"><img src="assets/repo-01.svg" width="49%" alt="neon-pong" /></a>
+  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-02.svg" width="49%" alt="Website--Port" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AirTomCat/skills-introduction-to-github"><img src="assets/repo-03.svg" width="49%" alt="skills-introduction-to-github" /></a>
-  <a href="https://github.com/AirTomCat/Projects"><img src="assets/repo-04.svg" width="49%" alt="Projects" /></a>
+  <a href="https://github.com/AirTomCat/certifications"><img src="assets/repo-03.svg" width="49%" alt="certifications" /></a>
+  <a href="https://github.com/AirTomCat/skills-introduction-to-github"><img src="assets/repo-04.svg" width="49%" alt="skills-introduction-to-github" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AirTomCat/Simple-Games"><img src="assets/repo-05.svg" width="49%" alt="Simple-Games" /></a>
-  <a href="https://github.com/AirTomCat/skills-introduction-to-repository-management"><img src="assets/repo-06.svg" width="49%" alt="skills-introduction-to-repository-management" /></a>
+  <a href="https://github.com/AirTomCat/Projects"><img src="assets/repo-05.svg" width="49%" alt="Projects" /></a>
+  <a href="https://github.com/AirTomCat/Simple-Games"><img src="assets/repo-06.svg" width="49%" alt="Simple-Games" /></a>
 </p>
 
 <br />
@@ -33,9 +33,10 @@
 <br />
 
 <details>
-  <summary><code>ARCHIVE // ALL OTHER REPOSITORIES (5)</code></summary>
+  <summary><code>ARCHIVE // ALL OTHER REPOSITORIES (6)</code></summary>
   <br />
 
+  - **[skills-introduction-to-repository-management](https://github.com/AirTomCat/skills-introduction-to-repository-management)** — Exercise: introduction to repository management (`JavaScript`)
   - **[FreeCodeCamp](https://github.com/AirTomCat/FreeCodeCamp)** — Public repository on GitHub. (`Code`)
   - **[College-Work](https://github.com/AirTomCat/College-Work)** — Public repository on GitHub. (`Code`)
   - **[Single-Page-CV-](https://github.com/AirTomCat/Single-Page-CV-)** — Public repository on GitHub. (`HTML`)
