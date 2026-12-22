@@ -1,19 +1,125 @@
 import html
+import json
+import os
+import textwrap
+import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
+
+# ── CONFIGURATION ────────────────────────────────────────────────────────────
+USERNAME = "AirTomCat"
+MAX_BENTO_CARDS = 6          # Number of featured Bento cards (use an even number: 4, 6, 8)
+INCLUDE_FORKS = False        # Set True if you want forked repos included
+EXCLUDE_REPOS = {USERNAME}   # Always hide the profile README repo itself
+
+PORTFOLIO_URL = "https://kevinjeromedavy.dev"
+LINKEDIN_URL = "https://linkedin.com/in/kevdavy"
+EMAIL_ADDR = "kevindavycode@hotmail.com"
+# ─────────────────────────────────────────────────────────────────────────────
 
 OUT = Path("assets")
 OUT.mkdir(exist_ok=True)
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace"
+ACCENTS = ["#38BDF8", "#10B981", "#F59E0B", "#A78BFA"]
 
 
 def esc(text: str) -> str:
-    return html.escape(text, quote=True)
+    return html.escape(str(text), quote=True)
 
 
-def build_hero() -> str:
-    # 24 animated telemetry equalizer bars inside the right-hand hardware monitor
+def fetch_repos(username: str) -> list[dict]:
+    url = f"https://api.github.com/users/{username}/repos?type=owner&sort=pushed&per_page=100"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": f"{username}-Profile-Builder",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    repos = []
+    for r in data:
+        if r.get("private") or r.get("archived"):
+            continue
+        if not INCLUDE_FORKS and r.get("fork"):
+            continue
+        if r["name"] in EXCLUDE_REPOS:
+            continue
+        repos.append(r)
+
+    # Newest activity first so newly created or updated repos jump to #01
+    repos.sort(key=lambda r: r.get("pushed_at") or r.get("created_at") or "", reverse=True)
+    return repos
+
+
+def format_month_year(iso_str: str) -> str:
+    if not iso_str:
+        return "ACTIVE"
+    dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+    return dt.strftime("%b %Y").upper()
+
+
+def wrap_description(repo: dict) -> tuple[str, str]:
+    desc = (repo.get("description") or "").strip()
+    if not desc:
+        lang = repo.get("language") or "code"
+        desc = f"Public {lang} repository on GitHub — explore source code and commits."
+    lines = textwrap.wrap(desc, width=48)
+    if len(lines) == 0:
+        return ("", "")
+    if len(lines) == 1:
+        return (lines[0], "")
+    line2 = lines[1]
+    if len(lines) > 2:
+        line2 = line2[:45].rstrip(" ,.;:-") + "..."
+    return (lines[0], line2)
+
+
+def build_hero(repos: list[dict]) -> str:
+    total_repos = len(repos)
+    total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+
+    lang_counts = Counter(r["language"] for r in repos if r.get("language"))
+    top_langs = lang_counts.most_common(3)
+    lang_total = sum(c for _, c in top_langs) or 1
+
+    # Build proportional language bar segments (total bar width = 283px)
+    bar_colors = ["#38BDF8", "#10B981", "#F59E0B"]
+    seg_x = 564
+    lang_segments = []
+    legend_items = []
+    legend_x = 568
+
+    if not top_langs:
+        lang_segments.append('<rect x="564" y="133" width="283" height="8" rx="4" fill="#38BDF8"/>')
+        legend_items.append(
+            f'<circle cx="568" cy="154" r="3" fill="#38BDF8"/>'
+            f'<text x="576" y="157" font-family="{FONT_MONO}" font-size="9.5" fill="#94A3B8">Code</text>'
+        )
+    else:
+        for i, (lang, count) in enumerate(top_langs):
+            pct = round((count / lang_total) * 100)
+            w = max(18, int((count / lang_total) * 283) - 3)
+            if i == len(top_langs) - 1:
+                w = max(12, 564 + 283 - seg_x)
+            color = bar_colors[i % len(bar_colors)]
+            lang_segments.append(f'<rect x="{seg_x}" y="133" width="{w}" height="8" rx="3" fill="{color}"/>')
+            seg_x += w + 3
+
+            short_lang = lang[:10]
+            legend_items.append(
+                f'<circle cx="{legend_x}" cy="154" r="3" fill="{color}"/>'
+                f'<text x="{legend_x + 8}" y="157" font-family="{FONT_MONO}" font-size="9.5" fill="#94A3B8">{esc(short_lang)} {pct}%</text>'
+            )
+            legend_x += 94
+
     bar_heights = [
         14, 24, 18, 32, 26, 36, 20, 28, 38, 22, 30, 35,
         19, 27, 34, 25, 37, 29, 21, 33, 24, 31, 18, 26,
@@ -29,7 +135,6 @@ def build_hero() -> str:
             f'<rect x="{x}" y="{y}" width="7" height="{h}" rx="2" fill="{color}" '
             f'opacity="0.85" class="eq" style="animation-delay:{delay}s;animation-duration:{dur}s" />'
         )
-    bars_markup = "\n    ".join(bars_svg)
 
     chips = [
         ("LINUX MINT", 32, 96),
@@ -44,6 +149,8 @@ def build_hero() -> str:
         for label, x, w in chips
     )
 
+    synced = datetime.now(timezone.utc).strftime("%d %b %Y")
+
     css = """
     <style>
       .pulse { animation: pulse 2.2s ease-in-out infinite; }
@@ -54,14 +161,8 @@ def build_hero() -> str:
         animation: eqWave 1.4s ease-in-out infinite alternate;
       }
       .sweep { animation: sweep 6s linear infinite; }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.28; }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes eqWave {
         0% { transform: scaleY(0.32); opacity: 0.45; }
         100% { transform: scaleY(1); opacity: 0.95; }
@@ -93,7 +194,6 @@ def build_hero() -> str:
   </defs>
   {css}
 
-  <!-- Outer Obsidian Chassis -->
   <g clip-path="url(#frameClip)">
     <rect width="900" height="300" rx="16" fill="#0B0D12"/>
     <rect width="900" height="300" fill="url(#dotGrid)"/>
@@ -106,7 +206,7 @@ def build_hero() -> str:
   <circle cx="28" cy="28" r="4" fill="#334155"/>
   <circle cx="44" cy="28" r="4" fill="#334155"/>
   <circle cx="60" cy="28" r="4" fill="#334155"/>
-  <text x="80" y="32" font-family="{FONT_MONO}" font-size="11" fill="#64748B" letter-spacing="1.2">AIRTOMCAT // BUILD.26</text>
+  <text x="80" y="32" font-family="{FONT_MONO}" font-size="11" fill="#64748B" letter-spacing="1.2">AIRTOMCAT // AUTO-SYNC</text>
 
   <text x="782" y="32" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="#64748B" letter-spacing="0.8">PUNE, IN</text>
   <circle cx="802" cy="28" r="4" fill="#10B981" class="pulse"/>
@@ -118,44 +218,33 @@ def build_hero() -> str:
   <text x="30" y="142" font-family="{FONT_SANS}" font-size="46" font-weight="800" fill="#F8FAFC" letter-spacing="-1.2">Kevin Davy</text>
   <text x="32" y="168" font-family="{FONT_MONO}" font-size="14" fill="#64748B">@AirTomCat  ·  kevinjeromedavy.dev</text>
 
-  <text x="32" y="202" font-family="{FONT_SANS}" font-size="14" fill="#94A3B8">Building full-stack web apps, installable PWAs, and</text>
-  <text x="32" y="222" font-family="{FONT_SANS}" font-size="14" fill="#94A3B8">local-first GenAI workflows engineered for tight hardware.</text>
+  <text x="32" y="202" font-family="{FONT_SANS}" font-size="14" fill="#94A3B8">Building full-stack web apps, Python automation, and</text>
+  <text x="32" y="222" font-family="{FONT_SANS}" font-size="14" fill="#94A3B8">local-first AI workflows engineered for tight hardware.</text>
 
   {chips_svg}
 
-  <!-- Right Hardware Telemetry Deck -->
+  <!-- Right Live GitHub Telemetry Deck -->
   <rect x="544" y="74" width="324" height="200" rx="12" fill="#06080C" stroke="#1E2636" stroke-width="1.2"/>
-  <text x="564" y="98" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1.2">NODE // RTX 3050 LAPTOP</text>
-  <rect x="784" y="85" width="64" height="18" rx="4" fill="#1C1917" stroke="#F59E0B" stroke-opacity="0.45"/>
-  <text x="816" y="97" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#F59E0B">6GB VRAM</text>
+  <text x="564" y="98" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="#64748B" letter-spacing="1.2">TELEMETRY // LIVE REPOS</text>
+  <rect x="782" y="85" width="66" height="18" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="815" y="97" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#38BDF8">{total_repos} REPOS</text>
 
-  <!-- VRAM Allocation Bar -->
-  <text x="564" y="124" font-family="{FONT_MONO}" font-size="10" fill="#94A3B8">VRAM ALLOCATION</text>
-  <text x="847" y="124" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="#38BDF8">5.8 / 6.0 GB</text>
+  <text x="564" y="124" font-family="{FONT_MONO}" font-size="10" fill="#94A3B8">LANGUAGE DISTRIBUTION</text>
+  <text x="847" y="124" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="#F59E0B">★ {total_stars} STARS</text>
 
   <rect x="564" y="133" width="283" height="8" rx="4" fill="#131926"/>
-  <rect x="564" y="133" width="136" height="8" rx="4" fill="#38BDF8"/>
-  <rect x="703" y="133" width="84" height="8" rx="4" fill="#10B981"/>
-  <rect x="790" y="133" width="48" height="8" rx="4" fill="#F59E0B"/>
+  {"".join(lang_segments)}
 
-  <!-- Mini Legend -->
-  <circle cx="568" cy="154" r="3" fill="#38BDF8"/>
-  <text x="576" y="157" font-family="{FONT_MONO}" font-size="9.5" fill="#94A3B8">GGUF / LLM</text>
-  <circle cx="656" cy="154" r="3" fill="#10B981"/>
-  <text x="664" y="157" font-family="{FONT_MONO}" font-size="9.5" fill="#94A3B8">ComfyUI</text>
-  <circle cx="732" cy="154" r="3" fill="#F59E0B"/>
-  <text x="740" y="157" font-family="{FONT_MONO}" font-size="9.5" fill="#94A3B8">LoRA</text>
+  {"".join(legend_items)}
 
-  <!-- Live Equalizer Bars -->
   <g>
-    {bars_markup}
+    {"".join(bars_svg)}
   </g>
   <line x1="564" y1="216" x2="847" y2="216" stroke="#182030" stroke-width="1"/>
 
-  <!-- Embedded Mini Terminal -->
-  <text x="564" y="236" font-family="{FONT_MONO}" font-size="10.5" fill="#64748B">$ run --model=flux-q4 --offload=ram</text>
-  <text x="564" y="254" font-family="{FONT_MONO}" font-size="10.5" fill="#10B981">&gt; local-first. zero-cloud. ready</text>
-  <rect x="772" y="244" width="7" height="12" fill="#38BDF8" class="blink"/>
+  <text x="564" y="236" font-family="{FONT_MONO}" font-size="10.5" fill="#64748B">$ gh sync --owner={esc(USERNAME)}</text>
+  <text x="564" y="254" font-family="{FONT_MONO}" font-size="10.5" fill="#10B981">&gt; synced {esc(synced)} · live</text>
+  <rect x="752" y="244" width="7" height="12" fill="#38BDF8" class="blink"/>
 </svg>"""
 
 
@@ -169,18 +258,38 @@ def build_button(label: str, sub: str, accent: str) -> str:
 </svg>"""
 
 
-def build_project_card(idx: str, category: str, title: str, line1: str, line2: str, tags: list[str], accent: str) -> str:
+def build_repo_card(index: int, repo: dict) -> str:
+    accent = ACCENTS[(index - 1) % len(ACCENTS)]
+    idx = f"{index:02d}"
+    lang = (repo.get("language") or "CODE").upper()
+
+    raw_title = repo["name"]
+    title = raw_title if len(raw_title) <= 26 else raw_title[:24] + "…"
+    title_size = 21 if len(title) <= 20 else 18
+
+    line1, line2 = wrap_description(repo)
+
+    # Assemble smart tags (stars, topics, last updated)
+    tags = []
+    stars = repo.get("stargazers_count", 0)
+    if stars > 0:
+        tags.append(f"★ {stars}")
+    for topic in (repo.get("topics") or [])[:2]:
+        tags.append(topic.replace("-", " ").title()[:14])
+    tags.append(f"UPD {format_month_year(repo.get('pushed_at', ''))}")
+
     pills = []
     cx = 24
     for tag in tags:
-        w = int(len(tag) * 6.8 + 20)
+        w = int(len(tag) * 6.6 + 20)
+        if cx + w > 416:
+            break
         pills.append(
             f'<rect x="{cx}" y="144" width="{w}" height="22" rx="5" fill="#111622" stroke="#222B3E" stroke-width="1"/>'
             f'<text x="{cx + w / 2}" y="158.5" text-anchor="middle" font-family="{FONT_MONO}" '
             f'font-size="9.5" font-weight="600" fill="#CBD5E1">{esc(tag)}</text>'
         )
         cx += w + 8
-    pills_markup = "\n  ".join(pills)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="440" height="186" viewBox="0 0 440 186" fill="none">
   <defs>
@@ -192,15 +301,15 @@ def build_project_card(idx: str, category: str, title: str, line1: str, line2: s
   <rect x="0.75" y="0.75" width="438.5" height="184.5" rx="14" fill="#0B0D12" stroke="#1E2636" stroke-width="1.5"/>
   <rect x="24" y="1" width="140" height="2.5" rx="1.25" fill="url(#accentBar)"/>
 
-  <text x="24" y="34" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{accent}" letter-spacing="1.4">{esc(idx)} // {esc(category)}</text>
+  <text x="24" y="34" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{accent}" letter-spacing="1.4">{idx} // {esc(lang)}</text>
   <text x="416" y="34" text-anchor="end" font-family="{FONT_SANS}" font-size="16" font-weight="700" fill="#64748B">↗</text>
 
-  <text x="24" y="68" font-family="{FONT_SANS}" font-size="21" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">{esc(title)}</text>
+  <text x="24" y="68" font-family="{FONT_SANS}" font-size="{title_size}" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">{esc(title)}</text>
   <text x="24" y="96" font-family="{FONT_SANS}" font-size="13" fill="#94A3B8">{esc(line1)}</text>
   <text x="24" y="116" font-family="{FONT_SANS}" font-size="13" fill="#94A3B8">{esc(line2)}</text>
 
   <line x1="24" y1="132" x2="416" y2="132" stroke="#182030" stroke-width="1"/>
-  {pills_markup}
+  {"".join(pills)}
 </svg>"""
 
 
@@ -222,7 +331,6 @@ def build_stack() -> str:
             "Automation · Analytics · SEO",
         ]),
     ]
-
     col_blocks = []
     for i, (heading, accent, lines) in enumerate(cols):
         x = 28 + i * 292
@@ -245,35 +353,80 @@ def build_stack() -> str:
 </svg>"""
 
 
+def build_readme(featured: list[dict], archived: list[dict]) -> str:
+    rows = []
+    for i in range(0, len(featured), 2):
+        pair = featured[i : i + 2]
+        tags = []
+        for offset, repo in enumerate(pair):
+            num = i + offset + 1
+            tags.append(
+                f'  <a href="{repo["html_url"]}"><img src="assets/repo-{num:02d}.svg" width="49%" alt="{esc(repo["name"])}" /></a>'
+            )
+        rows.append('<p align="center">\n' + "\n".join(tags) + "\n</p>")
+
+    archive_block = ""
+    if archived:
+        bullets = []
+        for r in archived:
+            desc = (r.get("description") or "Public repository on GitHub.").strip()
+            lang = r.get("language") or "Code"
+            bullets.append(f"  - **[{r['name']}]({r['html_url']})** — {desc} (`{lang}`)")
+        archive_block = (
+            "\n<br />\n\n"
+            "<details>\n"
+            f"  <summary><code>ARCHIVE // ALL OTHER REPOSITORIES ({len(archived)})</code></summary>\n"
+            "  <br />\n\n"
+            + "\n".join(bullets)
+            + "\n\n</details>\n"
+        )
+
+    return f"""<!-- AUTO-GENERATED BY build_profile.py — DO NOT EDIT MANUALLY -->
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Kevin Davy — AirTomCat" />
+</p>
+
+<p align="center">
+  <a href="{PORTFOLIO_URL}"><img src="assets/btn-portfolio.svg" width="32%" alt="Portfolio" /></a>
+  <a href="{LINKEDIN_URL}"><img src="assets/btn-linkedin.svg" width="32%" alt="LinkedIn" /></a>
+  <a href="mailto:{EMAIL_ADDR}"><img src="assets/btn-email.svg" width="32%" alt="Email" /></a>
+</p>
+
+<br />
+
+{chr(10).join(rows)}
+
+<br />
+
+<p align="center">
+  <img src="assets/stack.svg" width="100%" alt="Tech & Local AI Stack" />
+</p>
+{archive_block}"""
+
+
 def main():
-    (OUT / "hero.svg").write_text(build_hero(), encoding="utf-8")
+    repos = fetch_repos(USERNAME)
+
+    # Clean out old card SVGs so renamed/deleted repos don't leave clutter
+    for old_file in OUT.glob("card-*.svg"):
+        old_file.unlink()
+    for old_file in OUT.glob("repo-*.svg"):
+        old_file.unlink()
+
+    (OUT / "hero.svg").write_text(build_hero(repos), encoding="utf-8")
     (OUT / "btn-portfolio.svg").write_text(build_button("PORTFOLIO", "kevinjeromedavy.dev", "#38BDF8"), encoding="utf-8")
-    (OUT / "btn-linkedin.svg").write_text(build_button("LINKEDIN", "Connect", "#10B981"), encoding="utf-8")
+    (OUT / "btn-linkedin.svg").write_text(build_button("LINKEDIN", "kevdavy", "#10B981"), encoding="utf-8")
     (OUT / "btn-email.svg").write_text(build_button("EMAIL", "Say hello", "#F59E0B"), encoding="utf-8")
-
-    projects = [
-        ("card-tcg.svg", "01", "GAME AI", "Pokémon TCG AI Bot",
-         "Autonomous strategy engine using state-space",
-         "search and custom board-heuristic scoring.",
-         ["Python", "Heuristics", "Search AI"], "#38BDF8"),
-        ("card-vram.svg", "02", "LOCAL GENAI", "6 GB VRAM AI Pipeline",
-         "Offline image, video, and LLM inference tuned",
-         "with GGUF offloading, LoRA training & node graphs.",
-         ["ComfyUI", "OneTrainer", "LM Studio"], "#10B981"),
-        ("card-lumena.svg", "03", "WEB & PWA", "Lumena Dental Studio",
-         "Full-stack appointment booking web application",
-         "engineered from scratch as an installable PWA.",
-         ["HTML5", "CSS3", "JavaScript", "Python"], "#F59E0B"),
-        ("card-trails.svg", "04", "E-COMMERCE", "Tiny Trails India",
-         "Custom storefront architecture, Odoo ERP admin,",
-         "UI design systems, and digital growth campaigns.",
-         ["Odoo ERP", "Figma", "Web Design"], "#A78BFA"),
-    ]
-    for filename, *args in projects:
-        (OUT / filename).write_text(build_project_card(*args), encoding="utf-8")
-
     (OUT / "stack.svg").write_text(build_stack(), encoding="utf-8")
-    print(f"Generated {len(list(OUT.glob('*.svg')))} SVG assets in {OUT}/")
+
+    featured = repos[:MAX_BENTO_CARDS]
+    archived = repos[MAX_BENTO_CARDS:]
+
+    for idx, repo in enumerate(featured, start=1):
+        (OUT / f"repo-{idx:02d}.svg").write_text(build_repo_card(idx, repo), encoding="utf-8")
+
+    Path("README.md").write_text(build_readme(featured, archived), encoding="utf-8")
+    print(f"Synced {len(repos)} repos ({len(featured)} featured cards, {len(archived)} archived).")
 
 
 if __name__ == "__main__":
