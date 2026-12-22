@@ -1,11 +1,13 @@
-name: Build Profile SVGs
+name: Auto-Sync GitHub Projects
 
 on:
+  schedule:
+    - cron: '0 */6 * * *'   # Runs automatically every 6 hours
   push:
     paths:
       - 'build_profile.py'
       - '.github/workflows/build.yml'
-  workflow_dispatch:
+  workflow_dispatch:        # Adds a manual "Run workflow" button in Actions
 
 permissions:
   contents: write
@@ -18,12 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate SVG assets
+      - name: Fetch repos & generate SVGs + README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 build_profile.py
-      - name: Commit generated SVGs
+      - name: Commit updated profile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/
-          git diff --staged --quiet || git commit -m "Generate profile SVG assets"
+          git add -A assets/ README.md
+          git diff --staged --quiet || git commit -m "chore: auto-sync GitHub repositories"
           git push
