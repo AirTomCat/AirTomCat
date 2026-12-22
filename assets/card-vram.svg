@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="186" viewBox="0 0 440 186" fill="none">
+  <defs>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="438.5" height="184.5" rx="14" fill="#0B0D12" stroke="#1E2636" stroke-width="1.5"/>
+  <rect x="24" y="1" width="140" height="2.5" rx="1.25" fill="url(#accentBar)"/>
+
+  <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#10B981" letter-spacing="1.4">02 // LOCAL GENAI</text>
+  <text x="416" y="34" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">↗</text>
+
+  <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">6 GB VRAM AI Pipeline</text>
+  <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Offline image, video, and LLM inference tuned</text>
+  <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">with GGUF offloading, LoRA training &amp; node graphs.</text>
+
+  <line x1="24" y1="132" x2="416" y2="132" stroke="#182030" stroke-width="1"/>
+  <rect x="24" y="144" width="67" height="22" rx="5" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="57.5" y="158.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#CBD5E1">ComfyUI</text>
+  <rect x="99" y="144" width="88" height="22" rx="5" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="143.0" y="158.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#CBD5E1">OneTrainer</text>
+  <rect x="195" y="144" width="81" height="22" rx="5" fill="#111622" stroke="#222B3E" stroke-width="1"/><text x="235.5" y="158.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#CBD5E1">LM Studio</text>
+</svg>
