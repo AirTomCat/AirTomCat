@@ -12,12 +12,12 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/AirTomCat/tic-tac-toe"><img src="assets/repo-01.svg" width="49%" alt="tic-tac-toe" /></a>
-  <a href="https://github.com/AirTomCat/minefield"><img src="assets/repo-02.svg" width="49%" alt="minefield" /></a>
+  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-01.svg" width="49%" alt="Website--Port" /></a>
+  <a href="https://github.com/AirTomCat/tic-tac-toe"><img src="assets/repo-02.svg" width="49%" alt="tic-tac-toe" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AirTomCat/neon-pong"><img src="assets/repo-03.svg" width="49%" alt="neon-pong" /></a>
-  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-04.svg" width="49%" alt="Website--Port" /></a>
+  <a href="https://github.com/AirTomCat/minefield"><img src="assets/repo-03.svg" width="49%" alt="minefield" /></a>
+  <a href="https://github.com/AirTomCat/neon-pong"><img src="assets/repo-04.svg" width="49%" alt="neon-pong" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/AirTomCat/certifications"><img src="assets/repo-05.svg" width="49%" alt="certifications" /></a>
