@@ -91,6 +91,6 @@
   <line x1="564" y1="216" x2="847" y2="216" stroke="#182030" stroke-width="1"/>
 
   <text x="564" y="236" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">$ gh sync --owner=AirTomCat</text>
-  <text x="564" y="254" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#10B981">&gt; synced 22 Dec 2026 · live</text>
+  <text x="564" y="254" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" fill="#10B981">&gt; synced 23 Dec 2026 · live</text>
   <rect x="752" y="244" width="7" height="12" fill="#38BDF8" class="blink"/>
 </svg>
