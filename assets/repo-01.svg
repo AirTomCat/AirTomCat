@@ -8,11 +8,11 @@
   <rect x="0.75" y="0.75" width="438.5" height="184.5" rx="14" fill="#0B0D12" stroke="#1E2636" stroke-width="1.5"/>
   <rect x="24" y="1" width="140" height="2.5" rx="1.25" fill="url(#accentBar)"/>
 
-  <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#38BDF8" letter-spacing="1.4">01 // HTML</text>
+  <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#38BDF8" letter-spacing="1.4">01 // JAVASCRIPT</text>
   <text x="416" y="34" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#64748B">↗</text>
 
   <text x="24" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">Website--Port</text>
-  <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Public HTML repository on GitHub — explore</text>
+  <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">Public JavaScript repository on GitHub — explore</text>
   <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#94A3B8">source code and commits.</text>
 
   <line x1="24" y1="132" x2="416" y2="132" stroke="#182030" stroke-width="1"/>
