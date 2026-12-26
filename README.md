@@ -12,16 +12,16 @@
 <br />
 
 <p align="center">
-  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-01.svg" width="49%" alt="Website--Port" /></a>
-  <a href="https://github.com/AirTomCat/tic-tac-toe"><img src="assets/repo-02.svg" width="49%" alt="tic-tac-toe" /></a>
+  <a href="https://github.com/AirTomCat/Neon-Studio-Arcade-Games"><img src="assets/repo-01.svg" width="49%" alt="Neon-Studio-Arcade-Games" /></a>
+  <a href="https://github.com/AirTomCat/Website--Port"><img src="assets/repo-02.svg" width="49%" alt="Website--Port" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AirTomCat/minefield"><img src="assets/repo-03.svg" width="49%" alt="minefield" /></a>
-  <a href="https://github.com/AirTomCat/neon-pong"><img src="assets/repo-04.svg" width="49%" alt="neon-pong" /></a>
+  <a href="https://github.com/AirTomCat/tic-tac-toe"><img src="assets/repo-03.svg" width="49%" alt="tic-tac-toe" /></a>
+  <a href="https://github.com/AirTomCat/minefield"><img src="assets/repo-04.svg" width="49%" alt="minefield" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AirTomCat/certifications"><img src="assets/repo-05.svg" width="49%" alt="certifications" /></a>
-  <a href="https://github.com/AirTomCat/skills-introduction-to-github"><img src="assets/repo-06.svg" width="49%" alt="skills-introduction-to-github" /></a>
+  <a href="https://github.com/AirTomCat/neon-pong"><img src="assets/repo-05.svg" width="49%" alt="neon-pong" /></a>
+  <a href="https://github.com/AirTomCat/certifications"><img src="assets/repo-06.svg" width="49%" alt="certifications" /></a>
 </p>
 
 <br />
@@ -33,9 +33,10 @@
 <br />
 
 <details>
-  <summary><code>ARCHIVE // ALL OTHER REPOSITORIES (8)</code></summary>
+  <summary><code>ARCHIVE // ALL OTHER REPOSITORIES (9)</code></summary>
   <br />
 
+  - **[skills-introduction-to-github](https://github.com/AirTomCat/skills-introduction-to-github)** — My clone repository (`Code`)
   - **[Projects](https://github.com/AirTomCat/Projects)** — Public repository on GitHub. (`Python`)
   - **[Simple-Games](https://github.com/AirTomCat/Simple-Games)** — Public repository on GitHub. (`Python`)
   - **[skills-introduction-to-repository-management](https://github.com/AirTomCat/skills-introduction-to-repository-management)** — Exercise: introduction to repository management (`JavaScript`)
